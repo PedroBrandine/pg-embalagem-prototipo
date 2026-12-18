@@ -1,0 +1,569 @@
+/* Blocos de apoio da tela de produto (PG.ProdutoExtras): condições, serviços, gabaritos,
+   especificações, combina com e aviso da arte. Só tokens; sem sombra pesada, pílula nem círculo. */
+
+/* ---------------------------------------------------------------- 1. Condições do topo (compactas, na ficha de compra) */
+.produto-condicoes {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+}
+
+.produto-condicoes__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+  padding: 0;
+}
+
+.produto-condicoes__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.produto-condicoes__rotulo {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta-suave);
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.produto-condicoes__valor {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 600;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+
+.produto-condicoes__item--destaque .produto-condicoes__valor {
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+
+.produto-condicoes__nota {
+  margin: var(--space-3) 0 0;
+}
+
+/* ---------------------------------------------------------------- 2. Serviços opcionais */
+.produto-servicos {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.produto-servicos__legenda {
+  display: block;
+  padding: 0;
+  margin: 0 0 var(--space-1);
+  font-size: var(--titulo-3-size);
+  line-height: var(--titulo-3-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+
+.produto-servicos__ajuda {
+  margin: 0 0 var(--space-3);
+  color: var(--tinta-suave);
+}
+
+.produto-servicos__aviso:not(:empty) {
+  margin-bottom: var(--space-3);
+}
+
+.produto-servicos__aviso .mudanca {
+  margin-top: 0;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
+
+.produto-servicos__aviso .mudanca .icone {
+  margin-top: calc(var(--space-1) / 2);
+}
+
+.produto-servicos__aviso .mudanca > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.produto-servicos__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.servico-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: var(--space-1);
+  background: var(--superficie);
+  border: 1px solid var(--borda-controle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-rapida) var(--curva), background-color var(--dur-rapida) var(--curva);
+}
+
+.servico-cartao:hover {
+  border-color: var(--azul-pg);
+}
+
+.servico-cartao--marcado {
+  border: 2px solid var(--azul-pg);
+  background: var(--azul-pg-100);
+  padding: calc(var(--space-1) - 1px);
+}
+
+.servico-cartao--indisponivel,
+.servico-cartao--indisponivel:hover {
+  background: var(--desab-superficie);
+  border: 1px var(--desab-estilo-borda) var(--desab-borda);
+  color: var(--desab-texto);
+}
+
+.servico-cartao__escolha {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  min-height: var(--alvo-toque);
+  width: 100%;
+  align-items: flex-start;
+}
+
+.servico-cartao__escolha input[type="checkbox"] {
+  position: relative;
+}
+
+.servico-cartao__escolha input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  transform: translate(-50%, -50%);
+}
+
+.servico-cartao--indisponivel .servico-cartao__escolha {
+  cursor: not-allowed;
+}
+
+.servico-cartao__escolha .escolha__texto {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.servico-cartao__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.servico-cartao__nome {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.servico-cartao--indisponivel .servico-cartao__nome {
+  color: var(--desab-texto);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.servico-cartao__preco {
+  font-weight: 700;
+  color: var(--azul-pg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.servico-cartao--indisponivel .servico-cartao__preco {
+  color: var(--desab-texto);
+}
+
+.servico-cartao__prazo {
+  align-self: flex-start;
+  font-variant-numeric: tabular-nums;
+}
+
+.servico-cartao--marcado .servico-cartao__prazo {
+  background: var(--superficie);
+  border-color: var(--info-borda);
+}
+
+.servico-cartao__motivo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) var(--space-3) 0 calc(var(--space-3) + var(--icone-lg) + var(--space-3));
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--desab-texto);
+}
+
+.servico-cartao__motivo .icone {
+  width: var(--icone-sm);
+  height: var(--icone-sm);
+  margin-top: calc(var(--space-1) / 2);
+  color: var(--aviso);
+}
+
+.servico-cartao__acoes {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3) 0 calc(var(--space-3) + var(--icone-lg) + var(--space-3));
+}
+
+.servico-cartao__saiba {
+  padding: 0 var(--space-2);
+  margin-left: calc(var(--space-2) * -1);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+}
+
+/* Conteúdo do drawer de serviço */
+.servico-drawer__resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-md);
+}
+
+.servico-drawer__resumo > div {
+  min-width: 0;
+}
+
+.servico-drawer__resumo dt {
+  margin: 0 0 var(--space-1);
+}
+
+.servico-drawer__resumo dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--azul-pg);
+  font-variant-numeric: tabular-nums;
+}
+
+.servico-drawer__titulo {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--corpo-size);
+  line-height: var(--corpo-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+
+.servico-drawer__lista {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-4);
+}
+
+.servico-drawer__lista li + li {
+  margin-top: var(--space-1);
+}
+
+.servico-drawer__nota {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--linha);
+}
+
+/* ---------------------------------------------------------------- 3. Botão e drawer de gabaritos */
+.produto-gabaritos__botao {
+  justify-content: flex-start;
+}
+
+.produto-gabaritos__contexto {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-md);
+}
+
+.produto-gabaritos__contexto-rotulo {
+  margin: 0 0 var(--space-1);
+}
+
+.produto-gabaritos__contexto-valor {
+  margin: 0;
+  font-weight: 600;
+  color: var(--azul-pg);
+  font-variant-numeric: tabular-nums;
+}
+
+.produto-gabaritos__subtitulo {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--corpo-size);
+  line-height: var(--corpo-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+
+.produto-gabaritos__superficies {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.produto-gabaritos__superficie {
+  padding: var(--space-3);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.produto-gabaritos__superficie-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-1);
+}
+
+.produto-gabaritos__superficie-nome {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.produto-gabaritos__superficie-medida {
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+
+.produto-gabaritos__superficie-spec {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+.gabarito-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gabarito-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-md);
+}
+
+.gabarito-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.gabarito-item__peca {
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+.gabarito-item__formato {
+  font-weight: 600;
+  color: var(--azul-pg);
+}
+
+.gabarito-item__link {
+  flex: 0 0 auto;
+}
+
+.produto-gabaritos__vazio {
+  margin-top: var(--space-2);
+}
+
+.produto-gabaritos__vazio p {
+  margin: 0 0 var(--space-4);
+}
+
+.produto-gabaritos__vazio p:last-child {
+  margin-bottom: 0;
+}
+
+.produto-gabaritos__nota {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--linha);
+}
+
+/* ---------------------------------------------------------------- 4. Tabela de especificações */
+.produto-especificacoes {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+}
+
+.produto-especificacoes__legenda {
+  caption-side: top;
+  text-align: left;
+  margin: 0 0 var(--space-4);
+  font-size: var(--titulo-2-size);
+  line-height: var(--titulo-2-lh);
+  font-weight: var(--titulo-2-weight);
+  color: var(--azul-pg);
+}
+
+.produto-especificacoes tr {
+  border-bottom: 1px solid var(--linha);
+}
+
+.produto-especificacoes tr:last-child {
+  border-bottom: 0;
+}
+
+.produto-especificacoes th,
+.produto-especificacoes td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.produto-especificacoes th {
+  width: 34%;
+  background: var(--superficie);
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.produto-especificacoes td {
+  color: var(--tinta);
+}
+
+/* Em 390 px (e abaixo de 640 px), empilha cada linha sem rolagem lateral */
+@media (max-width: 639.98px) {
+  .produto-especificacoes,
+  .produto-especificacoes tbody,
+  .produto-especificacoes tr,
+  .produto-especificacoes th,
+  .produto-especificacoes td {
+    display: block;
+    width: 100%;
+  }
+
+  .produto-especificacoes__legenda {
+    display: block;
+    width: 100%;
+  }
+
+  .produto-especificacoes tr {
+    padding: var(--space-3) 0;
+  }
+
+  .produto-especificacoes th {
+    padding: 0 0 var(--space-1);
+    background: transparent;
+    font-size: var(--pequeno-size);
+    line-height: var(--pequeno-lh);
+    color: var(--tinta-suave);
+  }
+
+  .produto-especificacoes td {
+    padding: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- 5. Também combina com */
+.produto-combina {
+  min-width: 0;
+}
+
+.produto-combina__titulo {
+  margin: 0 0 var(--space-6);
+}
+
+.produto-combina__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.produto-combina__item {
+  min-width: 0;
+  display: flex;
+}
+
+@media (min-width: 640px) {
+  .produto-combina__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .produto-combina__grade {
+    gap: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .produto-combina__grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- 6. Aviso da arte */
+.produto-aviso-arte {
+  margin-bottom: 0;
+}
+
+.produto-aviso-arte .botao--texto {
+  margin-left: calc(var(--space-2) * -1);
+}
+
+/* rótulos em Inter comum (sem Michroma nem caixa alta) nos blocos de apoio, inclusive nos drawers fora de .produto */
+.servico-drawer__resumo .rotulo,
+.produto-gabaritos__contexto-rotulo {
+  font-family: var(--font-sans);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta-suave);
+}

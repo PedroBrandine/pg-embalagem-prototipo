@@ -1,0 +1,381 @@
+/* Módulo de prévia e pré-flight da arte (PG.ArtePrevia): faca técnica e caixa isométrica.
+   Só tokens de tokens.css e tokens-novos.css; cantos retos (radius-sm / radius-md); sem pílulas nem círculos. */
+
+/* ---------------------------------------------------------------- cartões-base (faca e caixa) */
+.arte-faca,
+.arte-caixa {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- faca técnica: topo e botões de guias */
+.arte-faca__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-bottom: var(--space-3);
+}
+
+.arte-faca__etiqueta {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.arte-faca__controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.arte-faca__botao-guia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--alvo-toque);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--borda-controle);
+  border-radius: var(--radius-sm);
+  background: var(--superficie);
+  color: var(--tinta-suave);
+  font-family: var(--font-sans);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 600;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition: background-color var(--dur-rapida) var(--curva),
+    border-color var(--dur-rapida) var(--curva),
+    color var(--dur-rapida) var(--curva);
+}
+
+.arte-faca__botao-guia:hover {
+  border-color: var(--azul-pg);
+  color: var(--azul-pg);
+}
+
+.arte-faca__botao-guia[aria-pressed="true"] {
+  border-width: 2px;
+  border-color: var(--azul-pg);
+  padding: calc(var(--space-2) - 1px) calc(var(--space-3) - 1px);
+  background: var(--azul-pg-100);
+  color: var(--azul-pg);
+}
+
+.arte-faca__botao-guia[aria-pressed="false"] .arte-faca__amostra {
+  opacity: 0.45;
+}
+
+.arte-faca__botao-guia[aria-pressed="false"] .arte-faca__botao-texto {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.arte-faca__amostra {
+  flex: 0 0 auto;
+  width: var(--space-6);
+  height: var(--space-2);
+  overflow: visible;
+}
+
+/* ---------------------------------------------------------------- palco do SVG da faca */
+.arte-faca__palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--superficie-alt);
+  border-radius: var(--radius-md);
+}
+
+.arte-faca__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.arte-faca__papel-sangria {
+  fill: var(--superficie);
+}
+
+.arte-faca__papel-area {
+  fill: none;
+  stroke: var(--borda-controle);
+  stroke-width: 1;
+}
+
+.arte-faca__marca-corte {
+  fill: none;
+  stroke: var(--tinta-suave);
+  stroke-width: 1;
+}
+
+.arte-faca__arte {
+  display: none;
+}
+
+.arte-faca--com-imagem .arte-faca__arte {
+  display: inline;
+}
+
+.arte-faca__vazio-texto {
+  fill: var(--tinta-suave);
+  font-family: var(--font-sans);
+  font-size: var(--pequeno-size);
+  font-weight: 600;
+}
+
+.arte-faca__vazio-sub {
+  fill: var(--tinta-suave);
+  font-family: var(--font-sans);
+  font-size: var(--rotulo-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.arte-faca--com-imagem .arte-faca__vazio {
+  display: none;
+}
+
+/* halo sutil atrás das guias quando há imagem, para manter leitura em artes claras ou escuras */
+.arte-faca__halo {
+  display: none;
+  fill: none;
+  stroke: var(--superficie);
+  stroke-opacity: 0.85;
+  stroke-width: 3.5;
+}
+
+.arte-faca--com-imagem .arte-faca__halo {
+  display: inline;
+}
+
+/* 3 guias diferenciadas por traço e por cor (tokens exatos do brief) */
+.arte-faca__linha-sangria {
+  fill: none;
+  stroke: var(--tinta-suave);
+  stroke-width: 1.75;
+  stroke-dasharray: 8 5;
+}
+
+.arte-faca__linha-seguranca {
+  fill: none;
+  stroke: var(--sucesso-borda);
+  stroke-width: 1.75;
+  stroke-dasharray: 2.5 3.5;
+}
+
+.arte-faca__linha-dobras {
+  fill: none;
+  stroke: var(--azul-pg);
+  stroke-width: 1.25;
+}
+
+.arte-faca__guia--oculta {
+  display: none;
+}
+
+/* cotas técnicas da faca e da caixa (mesmo padrão da galeria do configurador) */
+.arte-faca__cota-linha,
+.arte-caixa__cota-linha {
+  fill: none;
+  stroke: var(--tinta-suave);
+  stroke-width: 1;
+}
+
+.arte-faca__cota-texto,
+.arte-caixa__cota-texto {
+  fill: var(--tinta-suave);
+  font-family: var(--font-sans);
+  font-size: var(--rotulo-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- legenda das guias */
+.arte-faca__legenda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3) 0 0;
+}
+
+.arte-faca__legenda-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+}
+
+.arte-faca__legenda-item[data-ativa="false"] {
+  color: var(--tinta-suave);
+  opacity: 0.65;
+}
+
+.arte-faca__legenda-item .arte-faca__amostra {
+  margin-top: var(--space-1);
+}
+
+.arte-faca__legenda-texto {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.arte-faca__legenda-nome {
+  font-weight: 600;
+  color: var(--azul-pg);
+}
+
+.arte-faca__legenda-item[data-ativa="false"] .arte-faca__legenda-nome {
+  color: var(--tinta-suave);
+}
+
+/* ---------------------------------------------------------------- rodapé / figcaption (faca e caixa) */
+.arte-faca__medidas,
+.arte-caixa__legenda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) 0 0;
+}
+
+.arte-faca__medidas-titulo,
+.arte-caixa__legenda-titulo {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+  overflow-wrap: break-word;
+}
+
+.arte-faca__medidas-texto,
+.arte-caixa__legenda-texto {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------- caixa isométrica */
+.arte-caixa__palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--superficie-alt);
+  border-radius: var(--radius-md);
+}
+
+.arte-caixa__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 480 / 260;
+}
+
+.arte-caixa__sombra {
+  fill: var(--linha);
+}
+
+.arte-caixa__grupo {
+  stroke: var(--azul-pg);
+  stroke-width: 2.5;
+  stroke-linejoin: miter;
+}
+
+.arte-caixa__face--topo {
+  fill: var(--kraft-100);
+}
+
+.arte-caixa__face--esq {
+  fill: var(--kraft);
+}
+
+.arte-caixa__face--dir {
+  fill: var(--kraft-escuro);
+}
+
+.arte-caixa--couche .arte-caixa__face--topo {
+  fill: var(--superficie-alt);
+}
+
+.arte-caixa--couche .arte-caixa__face--esq {
+  fill: var(--azul-pg-100);
+}
+
+.arte-caixa--couche .arte-caixa__face--dir {
+  fill: var(--texto-sobre-escuro-suave);
+}
+
+.arte-caixa__dobra {
+  fill: none;
+  stroke: var(--azul-pg);
+  stroke-width: 2.5;
+  stroke-linejoin: miter;
+}
+
+.arte-caixa__contorno {
+  fill: none;
+  stroke: var(--azul-pg);
+  stroke-width: 2.5;
+  stroke-linejoin: miter;
+}
+
+.arte-caixa__placeholder {
+  fill: var(--azul-pg);
+  fill-opacity: 0.14;
+  stroke: var(--azul-pg);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+
+/* ---------------------------------------------------------------- responsivo e alto contraste */
+/* a faca vive numa coluna estreita da tela de arte: a legenda se ajusta à largura disponível, não à da janela */
+.arte-faca__legenda { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-16) * 3)), 1fr)); }
+.arte-faca__legenda-item .arte-faca__amostra { flex: 0 0 auto; }
+
+@media (max-width: 479.98px) {
+  .arte-faca__palco,
+  .arte-caixa__palco {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+}
+
+@media (forced-colors: active) {
+  .arte-faca__botao-guia[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+  .arte-faca__linha-sangria,
+  .arte-faca__linha-seguranca,
+  .arte-faca__linha-dobras,
+  .arte-caixa__grupo,
+  .arte-caixa__contorno {
+    stroke: CanvasText;
+  }
+}

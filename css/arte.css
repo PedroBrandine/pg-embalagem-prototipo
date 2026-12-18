@@ -1,0 +1,987 @@
+/* Tela de arte e prova (#/pedido/:numero/arte): envio de arquivo pronto com pré-flight
+   e prévia (faca + caixa), ou criação por designer com briefing, logo e simulação de prova.
+   Só tokens de tokens.css e tokens-novos.css; sem pílulas, sem círculos, sem rolagem lateral. */
+
+.arte {
+  padding-bottom: var(--space-12);
+  min-width: 0;
+}
+
+.arte .botao {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------- estado vazio (pedido inexistente) */
+.arte--vazio {
+  padding-bottom: var(--space-16);
+}
+
+.arte__vazio-titulo {
+  font-size: var(--titulo-1-size);
+  line-height: var(--titulo-1-lh);
+  font-weight: var(--titulo-1-weight);
+  margin: 0 0 var(--space-3);
+}
+
+.arte__vazio-texto {
+  max-width: 48ch;
+  margin: 0 auto var(--space-6);
+}
+
+.arte__vazio-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* ---------------------------------------------------------------- cabeçalho da tela */
+.arte__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  min-width: 0;
+}
+
+.arte__topo-linha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.arte__topo-texto {
+  min-width: 0;
+}
+
+
+
+.arte__titulo {
+  margin: 0 0 var(--space-2);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.arte__prazo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--tinta);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.arte__prazo .icone {
+  width: var(--icone-md);
+  height: var(--icone-md);
+  color: var(--kraft-escuro);
+  margin-top: 1px;
+}
+
+.arte__topo-voltar {
+  align-self: flex-start;
+}
+
+@media (min-width: 768px) {
+  .arte__topo-linha {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .arte__topo-voltar {
+    flex: 0 0 auto;
+    align-self: flex-end;
+  }
+}
+
+/* slot reservado para alerta de sucesso/aviso geral sem salto */
+.arte__retorno:empty {
+  display: none;
+}
+
+.arte__retorno {
+  margin-bottom: var(--space-6);
+}
+
+/* ---------------------------------------------------------------- barra de progresso mobile (< 1024px) */
+.arte__progresso-movel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  min-width: 0;
+}
+
+.arte__progresso-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.arte__progresso-contagem {
+  margin: 0;
+  font-weight: 700;
+  color: var(--azul-pg);
+  font-variant-numeric: tabular-nums;
+}
+
+.arte__progresso-motivo {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+.arte-progresso__barra {
+  display: block;
+  width: 100%;
+  height: var(--space-2);
+  appearance: none;
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-sm);
+  background: var(--superficie);
+  overflow: hidden;
+  accent-color: var(--azul-pg);
+}
+
+.arte-progresso__barra::-webkit-progress-bar {
+  background: var(--superficie);
+}
+
+.arte-progresso__barra::-webkit-progress-value {
+  background: var(--azul-pg);
+  transition: width var(--dur-media) var(--curva);
+}
+
+.arte-progresso__barra::-moz-progress-bar {
+  background: var(--azul-pg);
+}
+
+.arte-progresso__barra--completa::-webkit-progress-value {
+  background: var(--sucesso);
+}
+
+.arte-progresso__barra--completa::-moz-progress-bar {
+  background: var(--sucesso);
+}
+
+/* ---------------------------------------------------------------- grade principal (peças | resumo sticky) */
+.arte__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.arte__coluna-pecas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.arte__coluna-resumo {
+  display: none;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .arte__progresso-movel {
+    display: none;
+  }
+
+  .arte__grade {
+    grid-template-columns: minmax(0, 1fr) calc(var(--space-16) * 5.75);
+    gap: var(--space-8);
+  }
+
+  .arte__coluna-resumo {
+    display: block;
+    position: sticky;
+    top: var(--scroll-topo);
+  }
+}
+
+/* ---------------------------------------------------------------- painel lateral de progresso (desktop) */
+.arte-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--space-1) solid var(--azul-pg);
+  min-width: 0;
+}
+
+.arte-resumo__cabeca {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.arte-resumo__titulo {
+  margin: 0;
+}
+
+.arte-resumo__contagem {
+  margin: 0;
+  font-size: var(--corpo-size);
+  line-height: var(--corpo-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+  font-variant-numeric: tabular-nums;
+}
+
+.arte-resumo__lista {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arte-resumo__item {
+  min-width: 0;
+}
+
+.arte-resumo__item + .arte-resumo__item {
+  border-top: 1px solid var(--linha);
+}
+
+.arte-resumo__link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--alvo-toque);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--tinta);
+  transition: background-color var(--dur-rapida) var(--curva);
+}
+
+.arte-resumo__link:hover {
+  background: var(--azul-pg-100);
+  color: var(--azul-pg);
+}
+
+.arte-resumo__peca {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.arte-resumo__peca-nome {
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 600;
+  color: var(--tinta);
+  overflow-wrap: break-word;
+}
+
+.arte-resumo__peca-prod {
+  font-size: var(--rotulo-size);
+  line-height: var(--rotulo-lh);
+  color: var(--tinta-suave);
+  overflow-wrap: break-word;
+}
+
+.arte-resumo__motivo {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+.arte-resumo__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.arte-resumo__nota {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+/* ---------------------------------------------------------------- cartão de peça (item × peça × superfície) */
+.arte-peca {
+  min-width: 0;
+}
+
+.arte-peca + .arte-peca {
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--linha);
+}
+
+
+
+
+.arte-peca__cabeca {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  min-width: 0;
+}
+
+.arte-peca__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+}
+
+.arte-peca__identidade {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.arte-peca__indice {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--space-10);
+  height: var(--space-10);
+  background: var(--superficie);
+  border: 2px solid var(--borda-controle);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--pequeno-size);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--azul-pg);
+  font-variant-numeric: tabular-nums;
+}
+
+.arte-peca--aprovada .arte-peca__indice {
+  background: var(--sucesso);
+  border-color: var(--sucesso);
+  color: var(--texto-sobre-escuro);
+}
+
+.arte-peca--conferencia .arte-peca__indice {
+  background: var(--azul-pg);
+  border-color: var(--azul-pg);
+  color: var(--texto-sobre-escuro);
+}
+
+.arte-peca__titulos {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.arte-peca__nome {
+  margin: 0 0 var(--space-1);
+  font-size: var(--titulo-2-size);
+  line-height: var(--titulo-2-lh);
+  font-weight: var(--titulo-2-weight);
+  color: var(--azul-pg);
+  overflow-wrap: break-word;
+}
+
+.arte-peca__contexto {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.arte-peca__status {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.arte-peca__status .icone {
+  width: var(--icone-sm);
+  height: var(--icone-sm);
+}
+
+.arte-peca__medidas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.arte-peca__medidas-principal {
+  font-weight: 600;
+  color: var(--azul-pg);
+}
+
+.arte-peca__medidas-extra {
+  color: var(--tinta-suave);
+}
+
+.arte-peca__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+/* seletor de caminho dentro do cartão (reaproveita .grupo-opcoes sem margem excessiva) */
+.arte-peca__caminho .grupo-opcoes {
+  margin-bottom: 0;
+}
+
+.arte-peca__caminho .grupo-opcoes__legenda {
+  font-size: var(--corpo-size);
+  line-height: var(--corpo-lh);
+}
+
+.arte-peca__caminho .grade-opcoes {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .arte-peca__caminho .grade-opcoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- selo de revisão técnica contratada */
+.arte-revisao {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--info-100);
+  border: 1px solid var(--info-borda);
+  border-radius: var(--radius-sm);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--azul-pg);
+  font-weight: 600;
+}
+
+.arte-revisao .icone {
+  width: var(--icone-md);
+  height: var(--icone-md);
+  color: var(--azul-pg);
+  margin-top: 1px;
+}
+
+/* ---------------------------------------------------------------- área de envio de arquivo */
+.arte-ramo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.arte-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.arte-upload__rotulo {
+  font-weight: 600;
+  color: var(--tinta);
+  overflow-wrap: break-word;
+}
+
+.arte-upload__input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--alvo-toque);
+  padding: var(--space-2);
+  background: var(--superficie);
+  border: 1px solid var(--borda-controle);
+  border-radius: var(--radius-sm);
+  color: var(--tinta);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  cursor: pointer;
+}
+
+.arte-upload__input:hover {
+  border-color: var(--azul-pg);
+}
+
+.arte-upload__input::file-selector-button {
+  min-height: var(--space-8);
+  padding: var(--space-1) var(--space-3);
+  margin-right: var(--space-3);
+  background: var(--azul-pg-100);
+  border: 1px solid var(--azul-pg);
+  border-radius: var(--radius-sm);
+  color: var(--azul-pg);
+  font-family: var(--font-sans);
+  font-size: var(--pequeno-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.arte-upload__input::file-selector-button:hover {
+  background: var(--azul-pg);
+  color: var(--texto-sobre-escuro);
+}
+
+.arte-upload__arquivo-atual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+
+.arte-upload__arquivo-atual .icone {
+  width: var(--icone-sm);
+  height: var(--icone-sm);
+  color: var(--azul-pg);
+}
+
+/* ---------------------------------------------------------------- pré-flight (lista com status em texto) */
+.arte-preflight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: calc(var(--space-16) + var(--space-10));
+  min-width: 0;
+}
+
+.arte-preflight__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.arte-preflight__titulo {
+  margin: 0;
+  font-size: var(--corpo-size);
+  line-height: var(--corpo-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+  border-radius: var(--radius-sm);
+  scroll-margin-top: var(--scroll-topo);
+}
+
+.arte-preflight__vazio {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+.arte-preflight__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arte-preflight__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  align-items: start;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--linha);
+  border-left: var(--space-1) solid var(--linha);
+  border-radius: var(--radius-sm);
+  background: var(--superficie);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  min-width: 0;
+}
+
+.arte-preflight__item--ok {
+  background: var(--sucesso-100);
+  border-color: var(--sucesso-borda);
+  border-left-color: var(--sucesso);
+}
+
+.arte-preflight__item--aviso {
+  background: var(--aviso-100);
+  border-color: var(--aviso-borda);
+  border-left-color: var(--aviso);
+}
+
+.arte-preflight__item--erro {
+  background: var(--erro-100);
+  border-color: var(--erro-borda);
+  border-left-color: var(--erro);
+}
+
+.arte-preflight__icone {
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.arte-preflight__icone .icone {
+  width: var(--icone-md);
+  height: var(--icone-md);
+}
+
+.arte-preflight__item--ok .arte-preflight__icone {
+  color: var(--sucesso);
+}
+
+.arte-preflight__item--aviso .arte-preflight__icone {
+  color: var(--aviso);
+}
+
+.arte-preflight__item--erro .arte-preflight__icone {
+  color: var(--erro);
+}
+
+.arte-preflight__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+}
+
+.arte-preflight__status {
+  font-weight: 700;
+  font-size: var(--rotulo-size);
+  line-height: var(--rotulo-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--superficie);
+  border: 1px solid currentColor;
+}
+
+.arte-preflight__item--ok .arte-preflight__status {
+  color: var(--sucesso);
+}
+
+.arte-preflight__item--aviso .arte-preflight__status {
+  color: var(--aviso);
+}
+
+.arte-preflight__item--erro .arte-preflight__status {
+  color: var(--erro);
+}
+
+.arte-preflight__texto {
+  color: var(--tinta);
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.selo--erro {
+  background: var(--erro-100);
+  color: var(--erro);
+  border-color: var(--erro-borda);
+}
+
+/* ---------------------------------------------------------------- grade de prévias (faca e caixa) */
+.arte-previas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .arte-previas {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.arte-previas__painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.arte-previas__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+}
+
+.arte-previas__titulo {
+  margin: 0;
+  font-size: var(--corpo-size);
+  line-height: var(--corpo-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+
+.arte-previas__medida {
+  margin: 0;
+  font-size: var(--rotulo-size);
+  line-height: var(--rotulo-lh);
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.arte-previas__slot {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.arte-previas__slot figure {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.arte-previas__slot .arte-faca__svg,
+.arte-previas__slot .arte-caixa__svg {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.arte-previas__slot img {
+  max-width: 100%;
+  height: auto;
+}
+
+.arte-previas__aviso-reload {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+/* ---------------------------------------------------------------- ramo criação por designer */
+.arte-designer__info {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+}
+
+.arte-designer__textarea {
+  min-height: calc(var(--space-16) + var(--space-10));
+  resize: vertical;
+}
+
+.arte-designer__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .arte-designer__acoes {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.arte-designer__status-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--info-100);
+  border: 1px solid var(--info-borda);
+  border-left: var(--space-1) solid var(--azul-pg);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.arte-designer__status-bloco--prova {
+  background: var(--sucesso-100);
+  border-color: var(--sucesso-borda);
+  border-left-color: var(--sucesso);
+}
+
+.arte-designer__status-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.arte-designer__status-titulo {
+  margin: 0;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.arte-designer__status-texto {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+}
+
+.arte-designer__prova {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- bloco de aceite por peça */
+.arte-aceite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.arte-aceite--liberado {
+  padding-inline: var(--space-4);
+  background: var(--azul-pg-100);
+}
+
+.arte-aceite--aprovado {
+  padding-inline: var(--space-4);
+  background: var(--sucesso-100);
+}
+
+.arte-aceite__escolha {
+  padding: 0;
+}
+
+.arte-aceite__escolha--bloqueado {
+  cursor: not-allowed;
+  color: var(--desab-texto);
+}
+
+.arte-aceite__rotulo {
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.arte-aceite__motivo {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+/* ---------------------------------------------------------------- bloco de conferência de PDF pela equipe */
+.arte-pdf-conferencia {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-left: var(--space-4);
+  border-left: var(--space-1) solid var(--azul-pg);
+  min-width: 0;
+}
+
+.arte-pdf-conferencia--enviado {
+  padding: var(--space-4);
+  background: var(--info-100);
+  border-radius: var(--radius-md);
+}
+
+.arte-pdf-conferencia--enviado .selo--info {
+  background: var(--superficie);
+  border-color: var(--info-borda);
+}
+
+.arte-pdf-conferencia__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.arte-pdf-conferencia__texto {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 600;
+  color: var(--tinta);
+  border-radius: var(--radius-sm);
+  scroll-margin-top: var(--scroll-topo);
+  overflow-wrap: break-word;
+}
+
+.arte-pdf-conferencia__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .arte-pdf-conferencia__acoes {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+/* ---------------------------------------------------------------- drawer de resumo na barra fixa (< 1024px) */
+.arte-drawer__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.arte-drawer__rodape {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------- alto contraste */
+@media (forced-colors: active) {
+  .arte-peca--aprovada,
+  .arte-peca--conferencia {
+    outline: 2px solid Highlight;
+  }
+
+  .arte-preflight__item,
+  .arte-aceite,
+  .arte-pdf-conferencia,
+  .arte__prazo {
+    border: 1px solid CanvasText;
+  }
+}

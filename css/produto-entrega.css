@@ -1,0 +1,173 @@
+/* Bloco de entrega do produto (#/produto/<slug>): CEP, aviso de Expressa vetada e modalidades.
+   Só tokens de css/tokens.css e css/tokens-novos.css; modalidades sobre .opcao (componentes-config.css). */
+
+.produto-entrega {
+  min-width: 0;
+}
+
+.produto-entrega__titulo {
+  margin: 0 0 var(--space-4);
+}
+
+.produto-entrega__veto {
+  margin-bottom: var(--space-4);
+}
+
+.produto-entrega__veto .alerta {
+  margin-bottom: 0;
+}
+
+.produto-entrega__cep .campo {
+  margin-bottom: var(--space-3);
+}
+
+/* Reserva a altura real de 2 modalidades do resultado para manter o CLS próximo de 0 ao calcular o frete;
+   o estado vazio preenche toda a reserva sem deixar espaço em branco. */
+.produto-entrega__resultado {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--space-16) * 3 + var(--space-6));
+  min-width: 0;
+}
+
+/* Estado vazio antes de informar o CEP (ou com configuração incompleta) */
+.vazio.produto-entrega__espera {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--linha);
+  border-radius: var(--radius-md);
+  background: var(--superficie);
+}
+
+.vazio.produto-entrega__espera .icone {
+  width: var(--icone-lg);
+  height: var(--icone-lg);
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+.produto-entrega__instrucao {
+  margin: 0;
+  max-width: 44ch;
+}
+
+.produto-entrega__lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Conteúdo interno da modalidade sobre o componente aprovado .opcao */
+.entrega-opcao__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.entrega-opcao__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.entrega-opcao__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.entrega-opcao__entrega {
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+}
+
+.entrega-opcao__data {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.entrega-opcao__corte {
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.entrega-opcao__valores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--linha);
+  min-width: 0;
+}
+
+.opcao[aria-checked="true"] .entrega-opcao__valores {
+  border-color: var(--info-borda);
+}
+
+.entrega-opcao__preco {
+  font-size: var(--titulo-3-size);
+  line-height: var(--titulo-3-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+
+.entrega-opcao__prazo {
+  font-variant-numeric: tabular-nums;
+}
+
+.produto-entrega__nota {
+  margin: var(--space-2) 0 0;
+}
+
+/* Estado vazio (sem entrega) */
+.produto-entrega__vazio {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.produto-entrega__vazio .vazio__titulo {
+  margin-bottom: var(--space-2);
+}
+
+.produto-entrega__vazio p {
+  max-width: 44ch;
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .entrega-opcao__grade {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .entrega-opcao__valores {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: var(--space-1);
+    padding-top: 0;
+    padding-left: var(--space-4);
+    border-top: 0;
+    border-left: 1px solid var(--linha);
+  }
+}

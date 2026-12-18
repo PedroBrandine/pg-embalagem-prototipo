@@ -1,0 +1,472 @@
+/* Tela de roteiro de testes (#/roteiro).
+   Só tokens de tokens.css e tokens-novos.css; grade 1 coluna no celular e 2 a partir de 820 px;
+   números de cenário em Michroma, títulos em azul-pg, sem círculos nem pílulas. */
+
+.roteiro {
+  padding-bottom: var(--space-12);
+  min-width: 0;
+}
+
+.roteiro .botao {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------- abertura */
+.roteiro-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  background: var(--superficie-alt);
+  border: 1px solid var(--linha);
+  border-top: var(--space-1) solid var(--azul-pg);
+  border-radius: var(--radius-md);
+}
+
+.roteiro-topo__texto {
+  min-width: 0;
+}
+
+.roteiro-topo__rotulo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+
+.roteiro-topo__rotulo::before {
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  width: var(--space-6);
+  height: var(--space-1);
+  background: var(--kraft);
+}
+
+.roteiro-topo h1 {
+  margin-bottom: var(--space-2);
+}
+
+.roteiro-topo__subtitulo {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--tinta-suave);
+}
+
+.roteiro-topo__lateral {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.roteiro-topo__marca {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  padding: var(--space-3);
+  background: var(--kraft-100);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-sm);
+}
+
+.roteiro-topo__resumo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.roteiro-topo__resumo-titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--rotulo-size);
+  line-height: var(--rotulo-lh);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--kraft-escuro);
+}
+
+.roteiro-topo__contagem {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 820px) {
+  .roteiro-topo {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+}
+
+/* ---------------------------------------------------------------- atalhos de grupo */
+.roteiro-indice {
+  margin-bottom: var(--space-8);
+}
+
+.roteiro-indice__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.roteiro-indice__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-height: var(--alvo-toque);
+  padding: var(--space-2) var(--space-3);
+  background: var(--superficie);
+  border: 1px solid var(--borda-controle);
+  border-radius: var(--radius-sm);
+  color: var(--azul-pg);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-rapida) var(--curva), border-color var(--dur-rapida) var(--curva);
+}
+
+.roteiro-indice__botao:hover {
+  background: var(--azul-pg-100);
+  border-color: var(--azul-pg);
+}
+
+.roteiro-indice__num {
+  font-family: var(--font-display);
+  font-size: var(--rotulo-size);
+  line-height: var(--rotulo-lh);
+  color: var(--kraft-escuro);
+  font-variant-numeric: tabular-nums;
+}
+
+.roteiro-indice__qtd {
+  color: var(--tinta-suave);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- grupos de cenários */
+.roteiro-grupo {
+  padding-top: var(--space-8);
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--linha);
+  scroll-margin-top: var(--scroll-topo);
+}
+
+.roteiro-grupo:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
+.roteiro-grupo__topo {
+  margin-bottom: var(--space-4);
+}
+
+.roteiro-grupo__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-1);
+}
+
+.roteiro-grupo__num {
+  font-family: var(--font-display);
+  font-size: var(--rotulo-size);
+  line-height: var(--rotulo-lh);
+  letter-spacing: .08em;
+  color: var(--kraft-escuro);
+  font-variant-numeric: tabular-nums;
+}
+
+.roteiro-grupo__titulo {
+  margin: 0;
+  color: var(--azul-pg);
+}
+
+.roteiro-grupo__titulo[tabindex="-1"]:focus,
+.roteiro-grupo__titulo[tabindex="-1"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.roteiro-grupo__nota {
+  margin: 0;
+  max-width: 68ch;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+/* grade: 1 coluna no celular, 2 colunas a partir de 820 px */
+.roteiro-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.roteiro-grade__item {
+  min-width: 0;
+  display: flex;
+}
+
+@media (min-width: 820px) {
+  .roteiro-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+/* ---------------------------------------------------------------- cartão de cenário */
+.roteiro-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-rapida) var(--curva);
+}
+
+.roteiro-card:hover {
+  border-color: var(--borda-controle);
+}
+
+.roteiro-card__cabeca {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  min-width: 0;
+}
+
+.roteiro-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: calc(var(--space-8) + var(--space-2));
+  padding: var(--space-1) var(--space-2);
+  background: var(--kraft-100);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: var(--rotulo-size);
+  line-height: var(--rotulo-lh);
+  letter-spacing: .06em;
+  color: var(--kraft-escuro);
+  font-variant-numeric: tabular-nums;
+}
+
+.roteiro-card__titulo {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--titulo-3-size);
+  line-height: var(--titulo-3-lh);
+  font-weight: var(--titulo-3-weight);
+  color: var(--azul-pg);
+  overflow-wrap: break-word;
+}
+
+.roteiro-card__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  min-width: 0;
+}
+
+.roteiro-card__rotulo {
+  margin: 0 0 var(--space-1);
+  font-size: var(--rotulo-size);
+  line-height: var(--rotulo-lh);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.roteiro-card__texto {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+  overflow-wrap: break-word;
+}
+
+.roteiro-card__passo {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--superficie-alt);
+  border: 1px solid var(--linha);
+  border-left: var(--space-1) solid var(--kraft);
+  border-radius: var(--radius-sm);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+  overflow-wrap: break-word;
+}
+
+.roteiro-card__passo strong {
+  color: var(--azul-pg);
+}
+
+.roteiro-card__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--linha);
+}
+
+.roteiro-card__modo {
+  font-size: var(--rotulo-size);
+  line-height: var(--rotulo-lh);
+  color: var(--tinta-suave);
+}
+
+.roteiro-card__acao {
+  margin-left: auto;
+}
+
+@media (min-width: 820px) {
+  .roteiro-card {
+    padding: var(--space-6);
+  }
+}
+
+/* ---------------------------------------------------------------- limpeza de dados */
+.roteiro-limpeza {
+  margin-top: var(--space-10);
+  padding: var(--space-6);
+  background: var(--superficie-alt);
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-md);
+}
+
+.roteiro-limpeza__layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.roteiro-limpeza__info {
+  min-width: 0;
+}
+
+.roteiro-limpeza__titulo {
+  margin: 0 0 var(--space-2);
+  font-size: var(--titulo-3-size);
+  line-height: var(--titulo-3-lh);
+  color: var(--azul-pg);
+}
+
+.roteiro-limpeza__texto {
+  margin: 0 0 var(--space-3);
+  max-width: 62ch;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+.roteiro-limpeza__dados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+}
+
+.roteiro-limpeza__dado {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.roteiro-limpeza__dado dt {
+  color: var(--tinta-suave);
+}
+
+.roteiro-limpeza__dado dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--azul-pg);
+  font-variant-numeric: tabular-nums;
+}
+
+.roteiro-limpeza__acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* altura reservada para o retorno não causar salto de layout (CLS <= 0,1) */
+.roteiro-limpeza__status {
+  margin: 0;
+  min-height: var(--pequeno-lh);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-weight: 600;
+  color: var(--sucesso);
+}
+
+.roteiro-limpeza__status--erro {
+  color: var(--erro);
+}
+
+@media (min-width: 820px) {
+  .roteiro-limpeza {
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .roteiro-limpeza__layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .roteiro-limpeza__acoes {
+    flex: 0 0 auto;
+    align-items: flex-end;
+  }
+}
+
+@media (forced-colors: active) {
+  .roteiro-card,
+  .roteiro-card__num,
+  .roteiro-card__passo,
+  .roteiro-limpeza {
+    border-color: CanvasText;
+  }
+}

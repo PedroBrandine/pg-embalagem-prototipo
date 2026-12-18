@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PG Embalagem · Embalagens personalizadas</title>
+<meta name="claude:search" content="Protótipo navegável de uma loja online de embalagens personalizadas. A pessoa navega pelo catálogo, configura caixas com preço, prazo e frete, passa pelo carrinho e pelo checkout simulado e envia a arte com prévia sobre a faca. Visual em azul-marinho e kraft, com ilustrações isométricas de caixas; parecido com uma gráfica online web-to-print.">
+<meta name="description" content="Embalagens personalizadas com a sua marca: caixas para envio, caixas com tampa, sacolas, fitas e adesivos.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#012244">
+<!-- Open Graph: ativar e ajustar as URLs no site real (este protótipo abre por file:// e usa noindex)
+<meta property="og:title" content="PG Embalagem · Embalagens personalizadas">
+<meta property="og:description" content="Embalagens personalizadas com a sua marca: caixas para envio, caixas com tampa, sacolas, fitas e adesivos.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pgembalagem.com.br/img/og-pg-embalagem.png">
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Michroma&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Michroma&display=swap"></noscript>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/tokens-novos.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/moldura.css">
+<script src="js/dados-seed.js" defer></script>
+<script src="js/estado.js" defer></script>
+<script src="js/dados.js" defer></script>
+<script src="js/admin-dados.js" defer></script>
+<script src="js/roteador.js" defer></script>
+<script src="js/componentes.js" defer></script>
+<script src="js/busca.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<!-- Ícones: sprite dentro do HTML, porque <use> de arquivo externo não funciona em file:// (P22). Traço simples, cantos retos. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ico-carrinho" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><rect x="8" y="17.5" width="3" height="3" fill="currentColor"/><rect x="15" y="17.5" width="3" height="3" fill="currentColor"/></symbol>
+    <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-fechar" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-busca" viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l6 6" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-info" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5V17M12 7v1.5" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-aviso" viewBox="0 0 24 24"><path d="M12 3L22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M12 9.5v5M12 16.5v1.5" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-sucesso" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-erro" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="ico-caminhao" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4.5l3.5 3.5V16h-8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4.5" y="16.5" width="3.5" height="3.5" fill="currentColor"/><rect x="16" y="16.5" width="3.5" height="3.5" fill="currentColor"/></symbol>
+    <symbol id="ico-calendario" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 2.5v5M16 2.5v5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-arquivo" viewBox="0 0 24 24"><path d="M5 2.5h9.5L19 7v14.5H5z M14 2.5V7.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+    <symbol id="ico-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 8.5l5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-editar" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+    <symbol id="ico-lixeira" viewBox="0 0 24 24"><path d="M4 6.5h16M9 6.5V3.5h6v3M6 6.5l1 14h10l1-14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-desfazer" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10.5a5.5 5.5 0 0 1 0 11H10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="ico-menos" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="ico-seta-esq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="ico-seta-dir" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="ico-seta-baixo" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="ico-caixa" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.5v10L12 21.5 3.5 17V7z M3.5 7L12 11.5 20.5 7 M12 11.5v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+    <symbol id="ico-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5l1-1.8-2.2-1.2-1 1c-1.2-.4-2-1.3-2.5-2.5l1-1-1.1-2.3z" fill="currentColor"/></symbol>
+    <symbol id="ico-cadeado" viewBox="0 0 24 24"><path d="M5 10.5h14V21H5zM8 10.5V7a4 4 0 0 1 8 0v3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-externo" viewBox="0 0 24 24"><path d="M10 4H4v16h16v-6M14 4h6v6M20 4l-10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+    <!-- Caixa isométrica da PG (assinatura da marca): três faces; cores e traço vêm de css/componentes.css (.pg-caixa__topo, __esq, __dir) -->
+    <symbol id="pg-caixa" viewBox="0 0 64 64">
+      <path class="pg-caixa__topo" d="M32 6L56 20L32 34L8 20Z" stroke-width="2.5" stroke-linejoin="miter"/>
+      <path class="pg-caixa__esq" d="M8 20L32 34V60L8 46Z" stroke-width="2.5" stroke-linejoin="miter"/>
+      <path class="pg-caixa__dir" d="M56 20L32 34V60L56 46Z" stroke-width="2.5" stroke-linejoin="miter"/>
+    </symbol>
+  </defs>
+</svg>
+<div id="moldura-topo"></div>
+<main id="conteudo" tabindex="-1"></main>
+<div id="moldura-rodape"></div>
+<div id="anuncio-rota" class="visualmente-oculto" aria-live="polite" aria-atomic="true"></div>
+<div id="anuncio-geral" class="visualmente-oculto" aria-live="polite" aria-atomic="true"></div>
+<div id="alerta-geral" class="visualmente-oculto" role="alert" aria-atomic="true"></div>
+<noscript><p style="padding:16px">Este protótipo precisa de JavaScript ligado.</p></noscript>
+</body>
+</html>

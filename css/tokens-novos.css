@@ -1,0 +1,131 @@
+/* Tokens [NOVO]: o que o design system PG Embalagem ainda não tem. Cada um tem ficha em
+   .orquestracao/componentes-novos.md e só entra no DS com a aprovação do dono (P12).
+   Contrastes medidos com a fórmula WCAG 2.2 (luminância relativa). */
+
+/* Fallback da Michroma com métricas parecidas, para o texto não "pular" quando a fonte chega (CLS). */
+@font-face {
+  font-family: "Michroma Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 140%;          /* calibrado na E0-R2 pelo script de evidências (largura da Michroma ÷ Arial) */
+  ascent-override: 72%;
+  descent-override: 19%;
+  line-gap-override: 0%;
+}
+/* Fallback da Inter (métricas públicas da Inter sobre Arial) */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --font-display: "Michroma", "Michroma Fallback", "Eurostile", Arial, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, "Segoe UI", Arial, sans-serif;
+
+  /* estados: texto >= 4,5:1 sobre o próprio fundo -100 */
+  --aviso: #8A4B08;            /* 6,8:1 sobre branco; 6,0:1 sobre aviso-100 */
+  --aviso-100: #FBF0DC;
+  --aviso-borda: #A86A1A;   /* 3,9:1 sobre o fundo -100 (WCAG 1.4.11) */
+  --sucesso-100: #E3F1E9;      /* sucesso #1F6B45 sobre ele: 5,5:1 */
+  --sucesso-borda: #3D8461;   /* 3,9:1 sobre o fundo -100 (WCAG 1.4.11) */
+  --erro-100: #FBE6E4;         /* erro #B3261E sobre ele: 5,5:1 */
+  --erro-borda: #C8473E;   /* 4,0:1 sobre o fundo -100 (WCAG 1.4.11) */
+  --info: var(--azul-pg);
+  --info-100: var(--azul-pg-100);
+  --info-borda: #557499;   /* 4,1:1 sobre o fundo -100 (WCAG 1.4.11) */
+
+  /* bordas: linha = divisórias e cards estáticos; borda-controle = tudo que se clica ou preenche (>= 3:1, WCAG 1.4.11) */
+  --borda-controle: #6B7686;   /* 4,6:1 sobre branco; 4,2:1 sobre superficie-alt */
+
+  /* sobre fundo escuro (azul-pg) */
+  --texto-sobre-escuro: var(--superficie);  /* 16:1 */
+  --texto-sobre-escuro-suave: #C9D3E0;    /* 10,6:1 */
+  --borda-sobre-escuro: #8EA2BD;          /* 6,1:1. Só divisórias e bordas estruturais sobre azul-pg; o botão secundário sobre azul-pg usa borda branca */
+  --hover-sobre-escuro: var(--azul-pg-700);
+
+  /* desabilitado: o motivo continua legível */
+  --desab-superficie: #ECEAE5;  /* neutro quente; distinto de superficie-alt pela borda, não pelo fundo */
+  --desab-borda: #7B8594;       /* 3,7:1 sobre branco; 3,4:1 sobre superficie-alt; 3,1:1 sobre desab-superficie */
+  --desab-texto: #5A6472;       /* 5,0:1 sobre desab-superficie */
+  --desab-estilo-borda: dashed; /* cartão aria-disabled: borda tracejada, além da cor (WCAG 1.4.1) */
+
+  /* foco: anel duplo (claro + escuro), visível em fundo claro e em azul-pg */
+  /* outline real (aparece no alto contraste do Windows) + anel interno claro por box-shadow */
+  --foco-largura: 3px;
+  --foco-deslocamento: 2px;
+  --foco-interno: var(--superficie);
+  --foco-externo: var(--azul-pg);
+  --foco-sobre-escuro: var(--kraft-100);   /* 13,6:1 sobre azul-pg */
+  --foco-anel: 0 0 0 2px var(--foco-interno);
+  --foco-anel-escuro: 0 0 0 2px var(--azul-pg);
+  /* anel universal para o que flutua sobre fundos claros e escuros: claro + azul por box-shadow, outline kraft-100 por fora */
+  --foco-anel-universal: 0 0 0 2px var(--superficie), 0 0 0 4px var(--azul-pg);
+
+  --backdrop: rgba(1, 34, 68, 0.55);
+
+  /* espaço que faltava */
+  --space-1: 4px;
+  --space-3: 12px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* layout */
+  --container-max: 1200px;
+  --alvo-toque: 44px;
+  --altura-cabecalho: 72px;
+  --altura-barra-fixa: 0px;     /* vira a altura real abaixo de 1024 px nas telas com barra fixa */
+  --altura-cookies: 0px;        /* altura do banner enquanto aberto (o JS ajusta) */
+  --altura-fab: 0px;            /* espaço do WhatsApp flutuante, só nas rotas em que ele aparece */
+  /* as três alturas acima são medidas pelo JS (ResizeObserver), inclusive no zoom de 200% */
+  --scroll-topo: calc(var(--altura-cabecalho) + var(--space-4));
+  --scroll-base: calc(var(--altura-barra-fixa) + var(--altura-cookies) + var(--altura-fab) + var(--space-4));
+  --icone-sm: 16px;
+  --icone-md: 20px;
+  --icone-lg: 24px;
+
+  /* camadas */
+  --z-sticky: 100;
+  --z-fab: 110;
+  --z-header: 200;
+  --z-cookie: 300;
+  --z-backdrop: 900;
+  --z-dialog: 1000;            /* também o resumo expansível aberto na barra fixa */
+
+  /* elevação mínima (o DS prefere borda a sombra) */
+  --elevacao-1: 0 2px 8px rgba(1, 34, 68, 0.08);       /* menus e cartões flutuantes */
+  --elevacao-barra: 0 -2px 10px rgba(1, 34, 68, 0.10);  /* só o que fica ancorado na base (barra fixa, cookies) */
+  --elevacao-2: 0 8px 24px rgba(1, 34, 68, 0.16);       /* modal e drawer, sempre com borda linha */
+
+  /* movimento */
+  --dur-rapida: 120ms;
+  --dur-media: 220ms;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Tipografia abaixo de 768 px: preserva degrau entre h1, h2 e h3 (R2-DS-01) */
+@media (max-width: 767.98px) {
+  :root {
+    --display-size: 28px;  --display-lh: 34px;
+    --titulo-1-size: 28px; --titulo-1-lh: 36px;
+    --titulo-2-size: 22px; --titulo-2-lh: 30px;
+    --titulo-3-size: 18px; --titulo-3-lh: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-rapida: 0ms; --dur-media: 0ms; }
+}
+
+/* Breakpoints (não há variável CSS em @media; valores fixos e documentados):
+   --bp-sm 640px | --bp-md 768px | --bp-lg 1024px (barra fixa abaixo; resumo em coluna a partir dele) */
+
+/* Redesenho do piloto (varejo fotográfico): medidas da moldura e dos cards de foto */
+:root {
+  --altura-busca: 48px;               /* campo de busca do cabeçalho: um degrau acima do alvo de toque */
+  --largura-foto-painel: 280px;       /* foto da categoria dentro do painel do menu */
+  --escala-foto-hover: 1.03;          /* a foto do card aproxima 3% no hover (desligado em reduced-motion) */
+  --largura-painel-menu: 720px;       /* largura máxima da lista de produtos no painel do menu */
+}

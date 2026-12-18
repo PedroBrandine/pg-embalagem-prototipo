@@ -1,0 +1,117 @@
+/* Página inicial (#/): varejo fotográfico. Só tokens; sem gradiente, sem sombra, sem pílula nem círculo.
+   Texto nunca direto sobre a foto: painel sólido azul-pg ao lado (desktop) ou abaixo (celular). */
+
+/* ---------------------------------------------------------------- ritmo entre seções (espaço, não borda) */
+.home-secao { padding: var(--space-8) 0; background: var(--superficie); }
+@media (min-width: 1024px) { .home-secao { padding: var(--space-12) 0; } }
+
+.home-topo-secao {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-2) var(--space-4); margin-bottom: var(--space-6);
+}
+.home-topo-secao h2 { margin: 0; }
+
+/* ---------------------------------------------------------------- 1. Hero em carrossel */
+.home-hero { background: var(--azul-pg); }
+.home-hero__palco { position: relative; }
+
+/* todos os slides ocupam a mesma célula: a altura é a do maior, então não muda ao trocar (CLS 0) */
+.home-hero__slides { display: grid; }
+.home-hero__slide {
+  grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0;
+  visibility: hidden; opacity: 0; transition: opacity var(--dur-media) var(--curva), visibility 0s linear var(--dur-media);
+}
+.home-hero__slide[data-ativo] { visibility: visible; opacity: 1; transition-delay: 0s; }
+
+.home-hero__midia { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--superficie-alt); }
+.home-hero__midia .foto { position: absolute; inset: 0; }
+
+.home-hero__painel { display: flex; flex-direction: column; justify-content: center; padding: var(--space-6) var(--space-4) var(--space-4); background: var(--azul-pg); }
+.home-hero__titulo {
+  margin: 0 0 var(--space-3); color: var(--texto-sobre-escuro); font-family: var(--font-sans); font-weight: 700;
+  font-size: calc(var(--titulo-1-size) * 1.1); line-height: calc(var(--titulo-1-lh) * 1.05); overflow-wrap: break-word;
+}
+.home-hero__texto { margin: 0 0 var(--space-6); max-width: 44ch; color: var(--texto-sobre-escuro-suave); }
+.home-hero__acao { margin: 0; }
+
+/* controles: no celular numa barra azul abaixo do slide; no desktop, no rodapé do painel */
+.home-hero__controles {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: 0 var(--space-4) var(--space-4); background: var(--azul-pg);
+}
+.home-hero__barras { display: flex; flex: 1 1 auto; gap: var(--space-2); max-width: calc(var(--space-16) * 3); }
+.home-hero__barra {
+  flex: 1 1 0; display: flex; align-items: center; min-height: var(--alvo-toque); padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.home-hero__barra-traco { display: block; width: 100%; height: var(--space-1); background: var(--borda-sobre-escuro); transition: background-color var(--dur-media) var(--curva); }
+.home-hero__barra:hover .home-hero__barra-traco { background: var(--texto-sobre-escuro-suave); }
+.home-hero__barra[aria-current="true"] .home-hero__barra-traco { background: var(--texto-sobre-escuro); }
+.home-hero__setas { display: flex; gap: var(--space-2); }
+.home-hero__seta {
+  display: inline-flex; align-items: center; justify-content: center; width: var(--alvo-toque); height: var(--alvo-toque);
+  padding: 0; border: 2px solid var(--texto-sobre-escuro); border-radius: var(--radius-md); background: transparent; color: var(--texto-sobre-escuro); cursor: pointer;
+}
+.home-hero__seta:hover { background: var(--hover-sobre-escuro); }
+.home-hero__seta .icone { width: var(--icone-md); height: var(--icone-md); }
+
+@media (min-width: 900px) {
+  .home-hero__slide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .home-hero__midia { aspect-ratio: 16 / 8; }
+  .home-hero__painel { padding: var(--space-10) var(--space-10) var(--space-16) var(--space-10); }
+  .home-hero__titulo { font-size: calc(var(--titulo-1-size) * 1.2); line-height: calc(var(--titulo-1-lh) * 1.15); }
+  .home-hero__controles { position: absolute; right: 0; bottom: 0; width: calc(100% / 3); padding: 0 var(--space-10) var(--space-6); background: transparent; }
+}
+
+/* ---------------------------------------------------------------- 2. Vantagens */
+.home-vantagens { padding: var(--space-2) 0; }
+
+/* ---------------------------------------------------------------- 3. Compre por categoria (trilho no celular, grade de 5 no desktop) */
+.home-categorias, .home-segmentos { list-style: none; margin: 0; padding: 0; }
+.home-categorias {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: var(--space-4);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: var(--space-2); margin: calc(-1 * var(--space-2));
+}
+.home-categorias::-webkit-scrollbar { display: none; }
+.home-categorias > li { min-width: 0; scroll-snap-align: start; }
+@media (min-width: 640px) { .home-categorias { grid-auto-columns: 34%; } }
+@media (min-width: 900px) {
+  .home-categorias { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; padding: 0; margin: 0; }
+}
+
+/* ---------------------------------------------------------------- 4. Mais pedidos */
+.home-ver-todos { margin: var(--space-6) 0 0; }
+
+/* ---------------------------------------------------------------- 5. Faixa para empresas */
+.home-empresas { background: var(--azul-pg); color: var(--texto-sobre-escuro); }
+.home-empresas__grade { display: grid; grid-template-columns: minmax(0, 1fr); }
+.home-empresas__foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--superficie-alt); }
+.home-empresas__foto .foto { position: absolute; inset: 0; }
+.home-empresas__texto { display: flex; flex-direction: column; justify-content: center; padding: var(--space-8) var(--space-4); }
+.home-empresas__texto h2 { margin: 0 0 var(--space-4); color: var(--texto-sobre-escuro); max-width: 20ch; }
+.home-empresas__texto p { max-width: 48ch; margin: 0 0 var(--space-6); color: var(--texto-sobre-escuro-suave); }
+.home-empresas__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+@media (min-width: 900px) {
+  .home-empresas__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .home-empresas__foto { aspect-ratio: auto; min-height: calc(var(--space-16) * 5); }
+  .home-empresas__texto { padding: var(--space-12) var(--space-12); }
+}
+
+/* ---------------------------------------------------------------- 6. Para o seu segmento */
+.home-segmentos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.home-segmentos > li { min-width: 0; }
+@media (min-width: 360px) { .home-segmentos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .home-segmentos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------------------------------------------------------------- 8. Sobre e contato */
+.home-institucional__grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.home-institucional__bloco > h2 { margin-bottom: var(--space-3); }
+.home-institucional__bloco p { max-width: 60ch; }
+
+.contato-whatsapp { margin: 0 0 var(--space-4); font-variant-numeric: tabular-nums; }
+.contato-lista { display: grid; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.contato-lista__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.contato-lista dt { font-size: var(--pequeno-size); line-height: var(--pequeno-lh); font-weight: 600; color: var(--tinta-suave); }
+.contato-lista dd { margin: 0; color: var(--tinta); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.contato-aviso { margin: 0; }
+@media (min-width: 768px) { .home-institucional__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); } }

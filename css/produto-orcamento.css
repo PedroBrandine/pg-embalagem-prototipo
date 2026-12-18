@@ -1,0 +1,72 @@
+/* Página de apresentação dos produtos sob orçamento (#/produto/:slug de um item de PG.vitrine).
+   O topo (galeria, migalhas, ficha) reaproveita .produto__* de produto.css. Só tokens; sem pílulas nem círculos; CLS 0. */
+
+.produto--orcamento .botao { max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+.produto--orcamento .botao .icone { width: var(--icone-md); height: var(--icone-md); flex: none; }
+
+/* selo e bloco "A partir de" */
+.orcamento-selo { margin: 0; }
+.orcamento-preco { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.orcamento-preco:empty { display: none; }
+.orcamento-preco__linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin: 0; font-variant-numeric: tabular-nums; }
+.orcamento-preco__rotulo { font-size: var(--corpo-size); line-height: var(--corpo-lh); color: var(--tinta-suave); }
+.orcamento-preco__valor { font-size: var(--titulo-1-size); line-height: var(--titulo-1-lh); font-weight: 700; color: var(--azul-pg); overflow-wrap: break-word; }
+.orcamento-preco__medida { margin: 0; font-size: var(--corpo-size); line-height: var(--corpo-lh); }
+
+/* ações e nota */
+.orcamento-acoes { display: flex; flex-direction: column; gap: var(--space-3); }
+.orcamento-nota { margin: 0; max-width: 62ch; }
+
+/* seções abaixo do topo, separadas por espaço (sem caixas) */
+.orcamento-como,
+.orcamento-espec,
+.orcamento-mais { margin-top: var(--space-12); min-width: 0; }
+.orcamento-como__titulo,
+.orcamento-espec__titulo,
+.orcamento-mais__titulo {
+  margin: 0 0 var(--space-6);
+  font-size: var(--titulo-2-size);
+  line-height: var(--titulo-2-lh);
+  font-weight: var(--titulo-2-weight);
+}
+
+/* como funciona: 3 passos curtos em linha (empilham no celular) */
+.orcamento-como__lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.orcamento-como__passo { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; }
+.orcamento-como__passo .icone { width: var(--icone-lg); height: var(--icone-lg); flex: none; color: var(--kraft-escuro); }
+.orcamento-como__passo > div { min-width: 0; }
+.orcamento-como__passo-titulo { margin: 0 0 var(--space-1); font-size: var(--titulo-3-size); line-height: var(--titulo-3-lh); font-weight: 700; overflow-wrap: break-word; }
+.orcamento-como__passo-texto { margin: 0; color: var(--tinta-suave); overflow-wrap: break-word; }
+
+/* especificações: a tabela vem de produto-extras.css (.produto-especificacoes) */
+.orcamento-espec .produto-especificacoes { max-width: calc(var(--space-16) * 10); }
+
+/* mais produtos da categoria */
+.orcamento-mais__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.orcamento-mais__item { min-width: 0; display: flex; }
+
+@media (min-width: 640px) {
+  .orcamento-como__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+  .orcamento-mais__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-10) var(--space-6); }
+  .orcamento-acoes { flex-direction: row; flex-wrap: wrap; }
+  .orcamento-acoes .botao { width: auto; }
+}
+@media (min-width: 1024px) {
+  .orcamento-mais__grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .orcamento-acoes { flex-direction: column; }
+  .orcamento-acoes .botao { width: 100%; }
+}

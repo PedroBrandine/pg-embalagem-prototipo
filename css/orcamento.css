@@ -1,0 +1,645 @@
+/* Tela de pedido de orçamento (#/orcamento).
+   Só tokens de tokens.css e tokens-novos.css; sem pílulas nem círculos; CLS <= 0,1. */
+
+.orcamento {
+  padding-bottom: var(--space-12);
+  min-width: 0;
+}
+.orcamento .botao {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.orcamento .alerta > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------- abertura */
+.orcamento__abertura {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  min-width: 0;
+}
+.orcamento__abertura h1 {
+  margin-bottom: var(--space-2);
+}
+.orcamento__subtitulo {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--tinta-suave);
+}
+
+.orcamento__abertura-texto {
+  min-width: 0;
+}
+
+/* produto de origem (?de=): foto em quadro fixo e nome */
+.orcamento-origem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.orcamento-origem[hidden] {
+  display: none;
+}
+.orcamento-origem__midia {
+  flex: 0 0 auto;
+  width: calc(var(--space-16) * 1.5);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--superficie-alt);
+  border-radius: var(--radius-md);
+}
+.orcamento-origem__midia .foto {
+  width: 100%;
+  height: 100%;
+}
+.orcamento-origem__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  min-width: 0;
+}
+.orcamento-origem__legenda {
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+.orcamento-origem__nome {
+  font-size: var(--titulo-3-size);
+  line-height: var(--titulo-3-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------- layout principal (formulário antes do apoio no DOM) */
+.orcamento__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+.orcamento__principal,
+.orcamento__apoio {
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- ficha da configuração escolhida (vindo de produto) */
+.orcamento-config {
+  margin-bottom: var(--space-8);
+  border-top: var(--space-1) solid var(--azul-pg);
+  min-width: 0;
+}
+.orcamento-config__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4) 0;
+}
+.orcamento-config__cabeca {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.orcamento-config__etiqueta {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+.orcamento-config__titulo {
+  margin: 0;
+  font-size: var(--titulo-3-size);
+  line-height: var(--titulo-3-lh);
+  font-weight: var(--titulo-3-weight);
+  color: var(--azul-pg);
+  overflow-wrap: break-word;
+}
+.orcamento-config__qtd {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-variant-numeric: tabular-nums;
+}
+.orcamento-config__qtd strong {
+  color: var(--azul-pg);
+  font-weight: 700;
+}
+.orcamento-config__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.orcamento-config__ficha {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+.orcamento-config__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--linha);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.orcamento-config__linha:first-child {
+  padding-top: 0;
+}
+.orcamento-config__linha:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.orcamento-config__linha dt {
+  color: var(--tinta-suave);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.orcamento-config__linha dd {
+  margin: 0 0 0 auto;
+  flex: 1 1 auto;
+  font-weight: 600;
+  color: var(--tinta);
+  text-align: right;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.orcamento-config__peca {
+  padding-top: var(--space-3);
+}
+.orcamento-config__peca dt {
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+.orcamento-config__motivo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+.orcamento-config__motivo .icone {
+  width: var(--icone-sm);
+  height: var(--icone-sm);
+  margin-top: 2px;
+  color: var(--kraft-escuro);
+}
+.orcamento-config__motivo span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.orcamento-config__aviso-troca {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--aviso);
+  font-weight: 600;
+}
+.orcamento-config__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+.orcamento-config__voltar {
+  padding-left: 0;
+  font-size: var(--pequeno-size);
+}
+
+/* aviso contextual (ex.: amostra ou vindo do catálogo) */
+.orcamento__contexto {
+  margin-bottom: var(--space-6);
+  min-width: 0;
+}
+.orcamento__contexto:empty {
+  margin-bottom: 0;
+}
+.orcamento__contexto > .alerta:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- resumo de erros */
+.orcamento-erros-caixa {
+  min-width: 0;
+}
+.orcamento-erros-caixa:empty {
+  display: none;
+}
+.orcamento-erros {
+  margin-bottom: 0;
+}
+.orcamento-erros__titulo {
+  font-size: var(--corpo-size);
+  line-height: var(--corpo-lh);
+  color: var(--erro);
+}
+.orcamento-erros__lista {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+}
+.orcamento-erros__lista li + li {
+  margin-top: var(--space-1);
+}
+.orcamento-erros__lista a {
+  display: inline-block;
+  padding: var(--space-1) 0;
+  color: var(--erro);
+  font-weight: 600;
+  text-decoration: underline;
+  border-radius: var(--radius-sm);
+}
+.orcamento-erros__lista a:hover {
+  color: var(--tinta);
+}
+
+/* ---------------------------------------------------------------- formulário */
+.orcamento-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+.orcamento-bloco {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.orcamento-bloco__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
+}
+.orcamento-bloco__titulo {
+  margin: 0;
+  font-size: var(--titulo-2-size);
+  line-height: var(--titulo-2-lh);
+  font-weight: var(--titulo-2-weight);
+  color: var(--azul-pg);
+}
+.orcamento-bloco__nota {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+.orcamento-bloco .campo:last-child {
+  margin-bottom: 0;
+}
+.orcamento-bloco .entrada {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.orcamento-bloco textarea.entrada {
+  min-height: calc(var(--space-16) * 2);
+  resize: vertical;
+  line-height: var(--corpo-lh);
+}
+
+/* sub-grades de campos */
+.orcamento-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--space-4);
+  min-width: 0;
+}
+.orcamento-grade .campo {
+  min-width: 0;
+}
+.orcamento-grade--fim .campo {
+  margin-bottom: var(--space-4);
+}
+.orcamento-grade--fim .campo:last-child {
+  margin-bottom: 0;
+}
+
+/* referência do produto selecionado no select (altura reservada para evitar CLS) */
+.orcamento-produto-info {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  min-height: calc(var(--pequeno-lh) + var(--space-4));
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+.orcamento-produto-info strong {
+  color: var(--tinta);
+}
+
+/* bloco de aceite e botão primário */
+.orcamento-envio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.orcamento-aceite {
+  margin-bottom: 0;
+}
+.orcamento-aceite .escolha {
+  padding: 0;
+}
+.orcamento-aceite .escolha__texto {
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+}
+.orcamento-aceite.campo--erro .escolha input {
+  border-color: var(--erro);
+  box-shadow: inset 0 0 0 1px var(--erro);
+}
+.orcamento-envio__botao {
+  min-height: calc(var(--alvo-toque) + var(--space-2));
+}
+.orcamento-envio__nota {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+/* ---------------------------------------------------------------- confirmação na própria tela */
+.orcamento-confirmacao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.orcamento-confirmacao .alerta {
+  margin-bottom: 0;
+}
+.orcamento-confirmacao__cabeca {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  outline: none;
+}
+.orcamento-confirmacao__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.orcamento-confirmacao__rotulo {
+  margin: 0 0 var(--space-1);
+  color: var(--tinta-suave);
+}
+.orcamento-confirmacao__titulo {
+  margin: 0;
+  font-size: var(--titulo-2-size);
+  line-height: var(--titulo-2-lh);
+  font-weight: var(--titulo-2-weight);
+  color: var(--azul-pg);
+}
+.orcamento-confirmacao__texto {
+  margin: 0;
+  font-size: var(--corpo-size);
+  line-height: var(--corpo-lh);
+  color: var(--tinta);
+}
+.orcamento-confirmacao__protocolo {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+.orcamento-confirmacao__resumo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.orcamento-confirmacao__resumo-titulo {
+  margin: 0;
+  font-size: var(--titulo-3-size);
+  line-height: var(--titulo-3-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+.orcamento-confirmacao__lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+.orcamento-confirmacao__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--linha);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-variant-numeric: tabular-nums;
+}
+.orcamento-confirmacao__linha:first-child {
+  padding-top: 0;
+}
+.orcamento-confirmacao__linha:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.orcamento-confirmacao__linha dt {
+  color: var(--tinta-suave);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.orcamento-confirmacao__linha dd {
+  margin: 0 0 0 auto;
+  flex: 1 1 auto;
+  font-weight: 600;
+  color: var(--tinta);
+  text-align: right;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.orcamento-confirmacao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------------------------------------------------------------- coluna de texto de apoio (depois do formulário no DOM) */
+.orcamento-apoio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.orcamento-apoio__cartao {
+  min-width: 0;
+}
+.orcamento-apoio__rotulo {
+  margin: 0 0 var(--space-1);
+  color: var(--tinta-suave);
+}
+.orcamento-apoio__titulo {
+  margin: 0 0 var(--space-2);
+  font-size: var(--titulo-3-size);
+  line-height: var(--titulo-3-lh);
+  font-weight: 700;
+  color: var(--azul-pg);
+}
+.orcamento-apoio__texto {
+  margin: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+.orcamento-apoio__texto + .orcamento-apoio__texto {
+  margin-top: var(--space-2);
+}
+.orcamento-apoio__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta);
+}
+.orcamento-apoio__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.orcamento-apoio__lista .icone {
+  width: var(--icone-sm);
+  height: var(--icone-sm);
+  margin-top: 2px;
+  color: var(--kraft-escuro);
+}
+.orcamento-apoio__lista span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.orcamento-apoio__lista strong {
+  color: var(--azul-pg);
+}
+.orcamento-apoio__contato {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.orcamento-apoio__whatsapp {
+  width: 100%;
+  max-width: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.orcamento-apoio__telefone {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+}
+.orcamento-apoio__dados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--linha);
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  font-variant-numeric: tabular-nums;
+}
+.orcamento-apoio__dados-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+.orcamento-apoio__dados-item dt {
+  color: var(--tinta-suave);
+}
+.orcamento-apoio__dados-item dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--tinta);
+  overflow-wrap: break-word;
+}
+.orcamento-apoio__ficticio {
+  margin: var(--space-3) 0 0;
+  font-size: var(--pequeno-size);
+  line-height: var(--pequeno-lh);
+  color: var(--tinta-suave);
+}
+
+/* ---------------------------------------------------------------- responsivo */
+@media (min-width: 640px) {
+  .orcamento__abertura {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+  .orcamento-origem__midia {
+    width: calc(var(--space-16) * 2);
+  }
+  .orcamento-grade--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .orcamento-grade--fim .campo {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .orcamento {
+    padding-bottom: var(--space-16);
+  }
+  .orcamento__layout {
+    grid-template-columns: minmax(0, 1fr) calc(var(--space-16) * 5.75);
+    gap: var(--space-8);
+  }
+  .orcamento__apoio {
+    position: sticky;
+    top: var(--scroll-topo);
+  }
+}
+
+@media (forced-colors: active) {
+  .orcamento-config {
+    border-color: CanvasText;
+  }
+}

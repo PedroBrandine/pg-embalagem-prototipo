@@ -1,0 +1,41 @@
+/* Tokens do design system PG Embalagem, fiéis 1:1 ao tokens.json v1 do artefato (não editar aqui).
+   O que é novo fica em tokens-novos.css (decisão P12). */
+:root {
+  /* cor */
+  --azul-pg: #012244;
+  --azul-pg-700: #1B3A66;
+  --azul-pg-100: #E6ECF3;
+  --kraft: #B68D57;
+  --kraft-escuro: #7A5A2E;
+  --kraft-100: #F4ECE1;
+  --superficie: #FFFFFF;
+  --superficie-alt: #F6F4F0;
+  --tinta: #0F1B2D;
+  --tinta-suave: #4A5565;
+  --linha: #DDE2E8;
+  --sucesso: #1F6B45;
+  --erro: #B3261E;
+
+  /* tipografia */
+  --font-display: "Michroma", "Eurostile", "Arial", sans-serif;
+  --font-sans: "Inter", system-ui, "Segoe UI", Arial, sans-serif;
+  --display-size: 44px;   --display-lh: 52px;   --display-weight: 400;
+  --rotulo-size: 12px;    --rotulo-lh: 16px;    --rotulo-weight: 400;
+  --titulo-1-size: 36px;  --titulo-1-lh: 44px;  --titulo-1-weight: 700;
+  --titulo-2-size: 28px;  --titulo-2-lh: 36px;  --titulo-2-weight: 700;
+  --titulo-3-size: 20px;  --titulo-3-lh: 28px;  --titulo-3-weight: 600;
+  --corpo-size: 16px;     --corpo-lh: 24px;     --corpo-weight: 400;
+  --pequeno-size: 14px;   --pequeno-lh: 20px;   --pequeno-weight: 400;
+
+  /* espaço */
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-10: 40px;
+  --space-16: 64px;
+
+  /* raio */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+}
